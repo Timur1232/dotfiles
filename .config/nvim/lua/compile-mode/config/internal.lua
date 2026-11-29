@@ -78,22 +78,21 @@ local config = vim.tbl_extend("force", health_info, default_config, user_config 
 
 -- Deprecation: top-level baleia_setup overrides ansi_color entirely
 if config.baleia_setup ~= nil and config.baleia_setup ~= false then
-	-- Disable anoying warning
-	-- if config.baleia_setup == true then
-	-- 	log.warn(
-	-- 		[['baleia_setup' at top level is deprecated;]]
-	-- 			.. [[ use 'ansi_color = { kind = "render" }' instead.]]
-	-- 			.. [[ It will be removed in v6.]]
-	-- 	)
-	-- else
-	-- 	log.warn(
-	-- 		[['baleia_setup' at top level is deprecated;]]
-	-- 			.. [[ use 'ansi_color = { kind = "render", baleia_options = ]]
-	-- 			.. vim.inspect(config.baleia_setup, { newline = "" })
-	-- 			.. [[ }' instead.]]
-	-- 			.. [[ It will be removed in v6.]]
-	-- 	)
-	-- end
+	if config.baleia_setup == true then
+		log.warn(
+			[['baleia_setup' at top level is deprecated;]]
+				.. [[ use 'ansi_color = { kind = "render" }' instead.]]
+				.. [[ It will be removed in v6.]]
+		)
+	else
+		log.warn(
+			[['baleia_setup' at top level is deprecated;]]
+				.. [[ use 'ansi_color = { kind = "render", baleia_options = ]]
+				.. vim.inspect(config.baleia_setup, { newline = "" })
+				.. [[ }' instead.]]
+				.. [[ It will be removed in v6.]]
+		)
+	end
 	config.ansi_color = {
 		kind = "render",
 		baleia_options = config.baleia_setup == true and {} or config.baleia_setup,
