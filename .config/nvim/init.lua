@@ -29,3 +29,5 @@ require 'lsp'
 require 'lsp_config'
 
 require 'plugins'
+
+require 'compile-mode-init'
